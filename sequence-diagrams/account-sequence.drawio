@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36">
+  <diagram id="k9wUa022cGU66tyHUqIh" name="account-service(Apertura de Cuenta)">
+    <mxGraphModel dx="1030" dy="1731" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="px4d5fMbdMIe0PLd9owz-1" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};participant=umlActor;verticalAlign=bottom;labelPosition=center;verticalLabelPosition=top;align=center;size=65;" value="Postman Client" vertex="1">
+          <mxGeometry height="1271" width="35" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-2" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};size=65;" value="AccountController" vertex="1">
+          <mxGeometry height="1271" width="150" x="264" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-3" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};size=65;" value="AccountService" vertex="1">
+          <mxGeometry height="1271" width="150" x="501" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-4" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};size=65;" value="CustomerWebClient" vertex="1">
+          <mxGeometry height="1271" width="161" x="776" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-5" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};size=65;" value="AccountRepository" vertex="1">
+          <mxGeometry height="1271" width="154" x="987" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-6" parent="1" style="shape=umlFrame;dashed=1;pointerEvents=0;dropTarget=0;strokeColor=#B3B3B3;height=20;width=30" value="alt" vertex="1">
+          <mxGeometry height="885" width="991" x="84" y="311" as="geometry" />
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-7" parent="px4d5fMbdMIe0PLd9owz-6" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;" value="[Customer not found]" vertex="1">
+          <mxGeometry height="20" width="961" x="30" as="geometry" />
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-8" parent="px4d5fMbdMIe0PLd9owz-6" style="shape=line;dashed=1;whiteSpace=wrap;verticalAlign=top;labelPosition=center;verticalLabelPosition=middle;align=center;strokeColor=#B3B3B3;" value="[Customer is PERSONAL]" vertex="1">
+          <mxGeometry height="3" width="991" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-9" parent="px4d5fMbdMIe0PLd9owz-6" style="shape=line;dashed=1;whiteSpace=wrap;verticalAlign=top;labelPosition=center;verticalLabelPosition=middle;align=center;strokeColor=#B3B3B3;" value="[Customer is BUSINESS]" vertex="1">
+          <mxGeometry height="3" width="991" y="579" as="geometry" />
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-10" edge="1" parent="1" source="px4d5fMbdMIe0PLd9owz-1" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;endArrow=block;" target="px4d5fMbdMIe0PLd9owz-2" value="POST /api/v1/accounts">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="226" y="129" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-11" parent="px4d5fMbdMIe0PLd9owz-10" style="ellipse;aspect=fixed;fillColor=#000000;align=center;fontColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry height="14" relative="1" width="14" as="geometry">
+            <mxPoint x="-129.5" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-12" edge="1" parent="1" source="px4d5fMbdMIe0PLd9owz-2" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;endArrow=block;" target="px4d5fMbdMIe0PLd9owz-3" value="createAccount(request)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="466" y="183" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-13" parent="px4d5fMbdMIe0PLd9owz-12" style="ellipse;aspect=fixed;fillColor=#000000;align=center;fontColor=#FFFFFF;" value="2" vertex="1">
+          <mxGeometry height="14" relative="1" width="14" as="geometry">
+            <mxPoint x="-125.75" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-14" edge="1" parent="1" source="px4d5fMbdMIe0PLd9owz-3" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;endArrow=block;" target="px4d5fMbdMIe0PLd9owz-4" value="getCustomerById(customerId)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="725" y="237" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-15" parent="px4d5fMbdMIe0PLd9owz-14" style="ellipse;aspect=fixed;fillColor=#000000;align=center;fontColor=#FFFFFF;" value="3" vertex="1">
+          <mxGeometry height="14" relative="1" width="14" as="geometry">
+            <mxPoint x="-148" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-16" edge="1" parent="1" source="px4d5fMbdMIe0PLd9owz-4" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;dashed=1;dashPattern=2 3;endArrow=block;" target="px4d5fMbdMIe0PLd9owz-3" value="CustomerResponse">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="728" y="291" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-17" parent="px4d5fMbdMIe0PLd9owz-16" style="ellipse;aspect=fixed;fillColor=#000000;align=center;fontColor=#FFFFFF;" value="4" vertex="1">
+          <mxGeometry height="14" relative="1" width="14" as="geometry">
+            <mxPoint x="134" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-18" edge="1" parent="1" source="px4d5fMbdMIe0PLd9owz-3" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;dashed=1;dashPattern=2 3;endArrow=block;" target="px4d5fMbdMIe0PLd9owz-2" value="Error 404 Not Found">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="469" y="392" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-19" parent="px4d5fMbdMIe0PLd9owz-18" style="ellipse;aspect=fixed;fillColor=#000000;align=center;fontColor=#FFFFFF;" value="5" vertex="1">
+          <mxGeometry height="14" relative="1" width="14" as="geometry">
+            <mxPoint x="111.75" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-20" edge="1" parent="1" source="px4d5fMbdMIe0PLd9owz-2" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;dashed=1;dashPattern=2 3;endArrow=block;" target="px4d5fMbdMIe0PLd9owz-1" value="404 Customer not found">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="229" y="446" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-21" parent="px4d5fMbdMIe0PLd9owz-20" style="ellipse;aspect=fixed;fillColor=#000000;align=center;fontColor=#FFFFFF;" value="6" vertex="1">
+          <mxGeometry height="14" relative="1" width="14" as="geometry">
+            <mxPoint x="115.5" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-22" edge="1" parent="1" source="px4d5fMbdMIe0PLd9owz-3" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;endArrow=block;" target="px4d5fMbdMIe0PLd9owz-5" value="findByCustomerId(customerId)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="828" y="547" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-23" parent="px4d5fMbdMIe0PLd9owz-22" style="ellipse;aspect=fixed;fillColor=#000000;align=center;fontColor=#FFFFFF;" value="7" vertex="1">
+          <mxGeometry height="14" relative="1" width="14" as="geometry">
+            <mxPoint x="-251.75" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-24" edge="1" parent="1" source="px4d5fMbdMIe0PLd9owz-5" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;dashed=1;dashPattern=2 3;endArrow=block;" target="px4d5fMbdMIe0PLd9owz-3" value="Customer Accounts">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="831" y="601" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-25" parent="px4d5fMbdMIe0PLd9owz-24" style="ellipse;aspect=fixed;fillColor=#000000;align=center;fontColor=#FFFFFF;" value="8" vertex="1">
+          <mxGeometry height="14" relative="1" width="14" as="geometry">
+            <mxPoint x="237.75" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-26" edge="1" parent="1" source="px4d5fMbdMIe0PLd9owz-3" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;endArrow=block;" target="px4d5fMbdMIe0PLd9owz-5" value="save(newAccount)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="828" y="703" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-27" parent="px4d5fMbdMIe0PLd9owz-26" style="ellipse;aspect=fixed;fillColor=#000000;align=center;fontColor=#FFFFFF;" value="9" vertex="1">
+          <mxGeometry height="14" relative="1" width="14" as="geometry">
+            <mxPoint x="-251.75" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-28" edge="1" parent="1" source="px4d5fMbdMIe0PLd9owz-5" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;dashed=1;dashPattern=2 3;endArrow=block;" target="px4d5fMbdMIe0PLd9owz-3" value="Saved Account">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="831" y="757" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-29" parent="px4d5fMbdMIe0PLd9owz-28" style="ellipse;aspect=fixed;fillColor=#000000;align=center;fontColor=#FFFFFF;" value="10" vertex="1">
+          <mxGeometry height="14" relative="1" width="14" as="geometry">
+            <mxPoint x="237.75" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-30" edge="1" parent="1" source="px4d5fMbdMIe0PLd9owz-3" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;dashed=1;dashPattern=2 3;endArrow=block;" target="px4d5fMbdMIe0PLd9owz-2" value="AccountResponse">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="469" y="811" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-31" parent="px4d5fMbdMIe0PLd9owz-30" style="ellipse;aspect=fixed;fillColor=#000000;align=center;fontColor=#FFFFFF;" value="11" vertex="1">
+          <mxGeometry height="14" relative="1" width="14" as="geometry">
+            <mxPoint x="111.75" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-32" edge="1" parent="1" source="px4d5fMbdMIe0PLd9owz-2" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;dashed=1;dashPattern=2 3;endArrow=block;" target="px4d5fMbdMIe0PLd9owz-1" value="201 Created">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="229" y="865" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-33" parent="px4d5fMbdMIe0PLd9owz-32" style="ellipse;aspect=fixed;fillColor=#000000;align=center;fontColor=#FFFFFF;" value="12" vertex="1">
+          <mxGeometry height="14" relative="1" width="14" as="geometry">
+            <mxPoint x="115.5" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-34" edge="1" parent="1" source="px4d5fMbdMIe0PLd9owz-3" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;endArrow=block;" target="px4d5fMbdMIe0PLd9owz-5" value="save(newAccount)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="828" y="1014" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-35" parent="px4d5fMbdMIe0PLd9owz-34" style="ellipse;aspect=fixed;fillColor=#000000;align=center;fontColor=#FFFFFF;" value="13" vertex="1">
+          <mxGeometry height="14" relative="1" width="14" as="geometry">
+            <mxPoint x="-251.75" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-36" edge="1" parent="1" source="px4d5fMbdMIe0PLd9owz-5" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;dashed=1;dashPattern=2 3;endArrow=block;" target="px4d5fMbdMIe0PLd9owz-3" value="Saved Account">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="831" y="1068" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-37" parent="px4d5fMbdMIe0PLd9owz-36" style="ellipse;aspect=fixed;fillColor=#000000;align=center;fontColor=#FFFFFF;" value="14" vertex="1">
+          <mxGeometry height="14" relative="1" width="14" as="geometry">
+            <mxPoint x="237.75" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-38" edge="1" parent="1" source="px4d5fMbdMIe0PLd9owz-3" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;dashed=1;dashPattern=2 3;endArrow=block;" target="px4d5fMbdMIe0PLd9owz-2" value="AccountResponse">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="469" y="1122" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-39" parent="px4d5fMbdMIe0PLd9owz-38" style="ellipse;aspect=fixed;fillColor=#000000;align=center;fontColor=#FFFFFF;" value="15" vertex="1">
+          <mxGeometry height="14" relative="1" width="14" as="geometry">
+            <mxPoint x="111.75" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-40" edge="1" parent="1" source="px4d5fMbdMIe0PLd9owz-2" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;dashed=1;dashPattern=2 3;endArrow=block;" target="px4d5fMbdMIe0PLd9owz-1" value="201 Created">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="229" y="1176" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-41" parent="px4d5fMbdMIe0PLd9owz-40" style="ellipse;aspect=fixed;fillColor=#000000;align=center;fontColor=#FFFFFF;" value="16" vertex="1">
+          <mxGeometry height="14" relative="1" width="14" as="geometry">
+            <mxPoint x="115.5" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-42" parent="1" style="fillColor=#ffff88;strokeColor=#9E916F;" value="Max 1 SAVINGS, 1 CHECKING or FIXED_TERM" vertex="1">
+          <mxGeometry height="48" width="339" x="406" y="621" as="geometry" />
+        </mxCell>
+        <mxCell id="px4d5fMbdMIe0PLd9owz-43" parent="1" style="fillColor=#ffff88;strokeColor=#9E916F;" value="Reject SAVINGS/FIXED_TERM, require &gt;= 1 holder" vertex="1">
+          <mxGeometry height="48" width="373" x="389" y="932" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

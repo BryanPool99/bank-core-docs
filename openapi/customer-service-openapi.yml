@@ -1,0 +1,175 @@
+openapi: 3.0.3
+info:
+  title: Customer Service API
+  description: Microservice for managing Personal and Business bank customers.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8081/api/v1
+    description: Local Development Server
+tags:
+  - name: customers
+    description: Customer management operations and everything about your customers
+paths:
+  /customers:
+    post:
+      tags:
+        - customers
+      summary: Create a new customer
+      operationId: createCustomer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CustomerRequest'
+      responses:
+        '201':
+          description: Customer created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerResponse'
+        '400':
+          description: Invalid customer data
+        '409':
+          description: Customer document already registered
+    get:
+      tags:
+        - customers
+      summary: Get all customers
+      operationId: getAllCustomers
+      responses:
+        '200':
+          description: List of registered customers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CustomerResponse'
+  /customers/{id}:
+    get:
+      tags:
+        - customers
+      summary: Get customer by ID
+      operationId: getCustomerById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Customer found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerResponse'
+        '404':
+          description: Customer not found
+    patch:
+      tags:
+        - customers
+      summary: Partially update an existing customer
+      operationId: patchCustomer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CustomerUpdateRequest'
+      responses:
+        '200':
+          description: Customer updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerResponse'
+        '404':
+          description: Customer not found
+    delete:
+      tags:
+        - customers
+      summary: Delete a customer
+      operationId: deleteCustomer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Customer deleted successfully
+        '404':
+          description: Customer not found
+
+components:
+  schemas:
+    CustomerRequest:
+      type: object
+      required:
+        - customerType
+        - documentType
+        - documentNumber
+        - email
+      properties:
+        customerType:
+          type: string
+          enum: [PERSONAL, BUSINESS]
+        documentType:
+          type: string
+          enum: [DNI, CEX, PASSPORT, RUC]
+        documentNumber:
+          type: string
+          example: "72345678"
+        firstName:
+          type: string
+          example: "Bryan"
+        lastName:
+          type: string
+          example: "Arredondo"
+        businessName:
+          type: string
+          example: "Tech Solutions SAC"
+        email:
+          type: string
+          format: email
+          example: "bryan@example.com"
+        phone:
+          type: string
+          example: "987654321"
+    CustomerUpdateRequest:
+      type: object
+      properties:
+        firstName:
+          type: string
+          example: "Bryan Pool"
+        lastName:
+          type: string
+          example: "Arredondo Ovalle"
+        businessName:
+          type: string
+          example: "Tech Solutions Peru SAC"
+        email:
+          type: string
+          format: email
+          example: "nuevo.correo@example.com"
+        phone:
+          type: string
+          example: "999888777"
+    CustomerResponse:
+      allOf:
+        - type: object
+          properties:
+            id:
+              type: string
+              example: "65f1a2b3c4d5e6f7a8b9c0d1"
+        - $ref: '#/components/schemas/CustomerRequest'
