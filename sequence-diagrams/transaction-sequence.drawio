@@ -278,6 +278,9 @@
         <mxCell id="Xfkf21HBb1OeGddj3A-z-51" parent="1" style="fillColor=#ffff88;strokeColor=#9E916F;" value="Validate count &lt; monthlyMovementLimit" vertex="1">
           <mxGeometry height="48" width="311" x="583" y="1040" as="geometry" />
         </mxCell>
+        <mxCell id="phase2-transaction-rules" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Phase 2 behavior&#xa;Transfers persist paired debit/credit entries with a shared transferId.&#xa;First 20 monthly account movements are free; each excess movement costs S/ 2.&#xa;Product reports include commissions and the time-weighted average for VIP accounts.&#xa;Card endpoints return at most the latest 10 movements." vertex="1">
+          <mxGeometry height="180" width="460" x="1470" y="880" as="geometry" />
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

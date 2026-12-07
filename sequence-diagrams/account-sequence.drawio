@@ -230,6 +230,9 @@
         <mxCell id="px4d5fMbdMIe0PLd9owz-43" parent="1" style="fillColor=#ffff88;strokeColor=#9E916F;" value="Reject SAVINGS/FIXED_TERM, require &gt;= 1 holder" vertex="1">
           <mxGeometry height="48" width="373" x="389" y="932" as="geometry" />
         </mxCell>
+        <mxCell id="phase2-account-rules" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Phase 2 rules&#xa;VIP: SAVINGS + credit card; monthly average daily balance >= S/ 500.&#xa;PYME: CHECKING + credit card + zero maintenance fee.&#xa;Opening balance/date and customer segment are persisted for reporting." vertex="1">
+          <mxGeometry height="170" width="410" x="1180" y="700" as="geometry" />
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
