@@ -29,10 +29,14 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreditResponse'
+        '400':
+          description: Request fields do not satisfy the schema
         '404':
           description: Customer not found
         '422':
-          description: Business rule violation (e.g. multiple personal credits for personal customer)
+          description: Credit type, limit, or customer-specific rule violated
+        '503':
+          description: Customer Service is unavailable
     get:
       tags:
         - credits
@@ -92,8 +96,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreditResponse'
+        '400':
+          description: Request fields do not satisfy the schema
         '404':
           description: Credit product not found
+        '422':
+          description: Credit limit, available balance, or outstanding debt is invalid
     delete:
       tags:
         - credits
@@ -136,6 +144,7 @@ components:
   schemas:
     CreditRequest:
       type: object
+      description: Personal customers may have one PERSONAL credit, businesses may have multiple BUSINESS credits, and either customer type may have CREDIT_CARD products.
       required:
         - customerId
         - creditType
@@ -150,18 +159,24 @@ components:
         creditLimit:
           type: number
           format: decimal
+          minimum: 0.01
           example: 5000.00
         availableBalance:
           type: number
           format: decimal
+          minimum: 0
+          description: Defaults to creditLimit when omitted on creation.
           example: 5000.00
         outstandingDebt:
           type: number
           format: decimal
+          minimum: 0
+          description: Defaults to zero when omitted on creation.
           example: 0.00
         cardNumber:
           type: string
-          description: Required only when creditType is CREDIT_CARD
+          minLength: 1
+          description: Required only for CREDIT_CARD and not allowed for other credit types.
           example: "4557-8800-1234-5678"
     CreditUpdateRequest:
       type: object
@@ -169,14 +184,17 @@ components:
         creditLimit:
           type: number
           format: decimal
+          minimum: 0.01
           example: 6000.00
         availableBalance:
           type: number
           format: decimal
+          minimum: 0
           example: 4500.00
         outstandingDebt:
           type: number
           format: decimal
+          minimum: 0
           example: 500.00
     CreditResponse:
       allOf:

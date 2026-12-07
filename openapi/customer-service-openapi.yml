@@ -124,6 +124,10 @@ components:
         customerType:
           type: string
           enum: [PERSONAL, BUSINESS]
+        profile:
+          type: string
+          description: Optional banking profile. VIP is for PERSONAL customers; PYME is for BUSINESS customers. Defaults to STANDARD.
+          enum: [STANDARD, VIP, PYME]
         documentType:
           type: string
           enum: [DNI, CEX, PASSPORT, RUC]
