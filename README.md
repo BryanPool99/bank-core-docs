@@ -27,35 +27,30 @@ Los contratos sincronizados estan en [`openapi/`](openapi/). La fuente canonica 
 
 Ver [`openapi/README.md`](openapi/README.md) para el detalle de endpoints y esquemas.
 
-### Fase 2 (Mermaid + PNG)
+### Fase 2 (Draw.io + PNG)
 
-| Categoria | Diagramas |
-|---|---|
-| Arquitectura | [Arquitectura general](fase-2/arquitectura/arquitectura-general.md), [Despliegue Docker](fase-2/arquitectura/despliegue-docker.md), [Componentes hexagonales](fase-2/arquitectura/componentes-hexagonal.md) |
-| Integracion | [Gateway + Eureka](fase-2/integracion/secuencia-gateway-eureka.md), [Registro Eureka](fase-2/integracion/secuencia-registro-eureka.md), [Circuit Breaker](fase-2/integracion/secuencia-circuit-breaker.md), [Estados del Circuit Breaker](fase-2/integracion/estados-circuit-breaker.md) |
-| Dominio | [Clases de dominio](fase-2/dominio/clases-dominio.md) |
-| Datos | [Modelo MongoDB](fase-2/datos/modelo-mongodb.md) |
-| Negocio | [Apertura VIP](fase-2/secuencias-negocio/secuencia-apertura-vip.md), [Apertura PYME](fase-2/secuencias-negocio/secuencia-apertura-pyme.md), [Transferencia](fase-2/secuencias-negocio/secuencia-transferencia.md), [Comision por movimientos](fase-2/secuencias-negocio/secuencia-comision-movimientos.md), [Reportes](fase-2/secuencias-negocio/secuencia-reportes.md) |
+Cada diagrama se entrega en formato editable (`.drawio`) y como imagen (`.png`), en las subcarpetas `drawio/` y `png/` de su categoria.
 
-Ver el indice ampliado en [`fase-2/README.md`](fase-2/README.md).
+| Categoria | Diagrama | Draw.io | PNG |
+|---|---|---|---|
+| Arquitectura | Arquitectura general | [drawio](fase-2/arquitectura/drawio/arquitectura-general.drawio) | [png](fase-2/arquitectura/png/arquitectura-general.png) |
+| Arquitectura | Componentes hexagonales | [drawio](fase-2/arquitectura/drawio/componentes-hexagonal.drawio) | [png](fase-2/arquitectura/png/componentes-hexagonal.png) |
+| Integracion | Gateway + Eureka | [drawio](fase-2/integracion/drawio/secuencia-gateway-eureka.drawio) | [png](fase-2/integracion/png/secuencia-gateway-eureka.png) |
+| Integracion | Registro en Eureka | [drawio](fase-2/integracion/drawio/secuencia-registro-eureka.drawio) | [png](fase-2/integracion/png/secuencia-registro-eureka.png) |
+| Integracion | Circuit breaker en llamadas | [drawio](fase-2/integracion/drawio/secuencia-circuit-breaker.drawio) | [png](fase-2/integracion/png/secuencia-circuit-breaker.png) |
+| Integracion | Estados del circuit breaker | [drawio](fase-2/integracion/drawio/estados-circuit-breaker.drawio) | [png](fase-2/integracion/png/estados-circuit-breaker.png) |
+| Dominio | Clases de dominio | [drawio](fase-2/dominio/drawio/clases-dominio.drawio) | [png](fase-2/dominio/png/clases-dominio.png) |
+| Datos | Modelo MongoDB | [drawio](fase-2/datos/drawio/modelo-mongodb.drawio) | [png](fase-2/datos/png/modelo-mongodb.png) |
+| Negocio | Apertura de cuenta VIP | [drawio](fase-2/secuencias-negocio/drawio/secuencia-apertura-vip.drawio) | [png](fase-2/secuencias-negocio/png/secuencia-apertura-vip.png) |
+| Negocio | Apertura de cuenta PYME | [drawio](fase-2/secuencias-negocio/drawio/secuencia-apertura-pyme.drawio) | [png](fase-2/secuencias-negocio/png/secuencia-apertura-pyme.png) |
+| Negocio | Transferencia entre cuentas | [drawio](fase-2/secuencias-negocio/drawio/secuencia-transferencia.drawio) | [png](fase-2/secuencias-negocio/png/secuencia-transferencia.png) |
+| Negocio | Comision por movimientos | [drawio](fase-2/secuencias-negocio/drawio/secuencia-comision-movimientos.drawio) | [png](fase-2/secuencias-negocio/png/secuencia-comision-movimientos.png) |
+| Negocio | Reportes | [drawio](fase-2/secuencias-negocio/drawio/secuencia-reportes.drawio) | [png](fase-2/secuencias-negocio/png/secuencia-reportes.png) |
 
-## Como visualizar los diagramas Mermaid
+## Abrir los diagramas
 
-Opciones:
-
-1. **VS Code**: instalar la extension `Markdown Preview Mermaid Support` y abrir el `.md`.
-2. **GitHub**: los bloques ` ```mermaid ` se renderizan automaticamente.
-3. **Draw.io**: `Arrange` -> `Insert` -> `Advanced` -> `Mermaid`, pegar el bloque y exportar como PNG.
-4. **PNG automatico**: ejecutar [`tools/generate-png.ps1`](tools/generate-png.ps1).
-
-## Generacion de PNG
-
-```powershell
-# Desde la raiz del repositorio
-.\fase-1\bank-core-docs\tools\generate-png.ps1
-```
-
-El script usa `@mermaid-js/mermaid-cli` y el Chrome instalado en el equipo. Los PNG se guardan en la carpeta `png/` de cada categoria.
+- **`.drawio`**: abrir con [draw.io / diagrams.net](https://app.diagrams.net/) o con la extension **Draw.io Integration** de VS Code para editarlos.
+- **`.png`**: usar directamente en la presentacion o en el informe.
 
 ## Sincronizacion de contratos OpenAPI
 
@@ -82,7 +77,6 @@ El script usa `@mermaid-js/mermaid-cli` y el Chrome instalado en el equipo. Los 
 | Comision por exceso de movimientos | Secuencia de comision y configuracion `transaction.policy` |
 | Transferencias | Endpoint `POST /transactions/transfer` y secuencia de transferencia |
 | Reportes | Endpoint `GET /transactions/product/{productId}/report` y secuencia de reportes |
-| Contenedores Docker (deseable) | `fase-1/bank-infra/docker-compose.yml` y diagrama de despliegue |
 
 ## Nota sobre la estructura
 
@@ -90,4 +84,5 @@ La fase 2 amplia los microservicios de negocio creados en la fase 1. Por eso:
 
 - El codigo de negocio actualizado (VIP/PYME, comisiones, transferencias, reportes) vive en `fase-1/`.
 - Los microservicios nuevos de infraestructura (Eureka y Gateway) se entregan en `fase-2/`.
-- `_legacy/` contiene copias antiguas de diagramas, contratos y respaldos; no forma parte del entregable.
+- Los diagramas de fase 2 se entregan en `.drawio` (editable) y `.png` (imagen).
+- `_legacy/` contiene copias antiguas y respaldos; no forma parte del entregable.
