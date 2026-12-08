@@ -27,6 +27,17 @@ Los contratos sincronizados estan en [`openapi/`](openapi/). La fuente canonica 
 
 Ver [`openapi/README.md`](openapi/README.md) para el detalle de endpoints y esquemas.
 
+### Colecciones Postman
+
+Las colecciones y environments para probar cada fase estan en [`postman/`](postman/):
+
+| Fase | Coleccion | Environment | Requests |
+|---|---|---|---:|
+| Fase 1 | [`Bank-Fase1.postman_collection.json`](postman/Bank-Fase1.postman_collection.json) | [`Bank-Fase1.postman_environment.json`](postman/Bank-Fase1.postman_environment.json) | 95 |
+| Fase 2 | [`Bank-Fase2.postman_collection.json`](postman/Bank-Fase2.postman_collection.json) | [`Bank-Fase2.postman_environment.json`](postman/Bank-Fase2.postman_environment.json) | 88 |
+
+Ver [`postman/README.md`](postman/README.md) para el detalle de cobertura, ramas por fase y orden de ejecucion.
+
 ### Fase 2 (Draw.io + PNG)
 
 Cada diagrama se entrega en formato editable (`.drawio`) y como imagen (`.png`), en las subcarpetas `drawio/` y `png/` de su categoria.
