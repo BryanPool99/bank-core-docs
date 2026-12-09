@@ -35,6 +35,7 @@ Las colecciones y environments para probar cada fase estan en [`postman/`](postm
 |---|---|---|---:|
 | Fase 1 | [`Bank-Fase1.postman_collection.json`](fase-1/postman/Bank-Fase1.postman_collection.json) | [`Bank-Fase1.postman_environment.json`](fase-1/postman/Bank-Fase1.postman_environment.json) | 95 |
 | Fase 2 | [`Bank-Fase2.postman_collection.json`](fase-2/postman/Bank-Fase2.postman_collection.json) | [`Bank-Fase2.postman_environment.json`](fase-2/postman/Bank-Fase2.postman_environment.json) | 88 |
+| Fase 3 | [`Bank-Fase3.postman_collection.json`](../../postman/Bank-Fase3.postman_collection.json) | [`Bank-Fase3.postman_environment.json`](../../postman/Bank-Fase3.postman_environment.json) | Flujos JWT, tarjeta y Yanki |
 
 Ver [`postman/README.md`](postman/README.md) para el detalle de cobertura, ramas por fase y orden de ejecucion.
 
@@ -88,6 +89,18 @@ Cada diagrama se entrega en formato editable (`.drawio`) y como imagen (`.png`),
 | Comision por exceso de movimientos | Secuencia de comision y configuracion `transaction.policy` |
 | Transferencias | Endpoint `POST /transactions/transfer` y secuencia de transferencia |
 | Reportes | Endpoint `GET /transactions/product/{productId}/report` y secuencia de reportes |
+
+## Fase 3 - arquitectura y trazabilidad
+
+La entrega de la Fase 3 mantiene los microservicios de negocio de las fases anteriores y agrega tres servicios independientes:
+
+| Microservicio | Puerto | Persistencia | Comunicacion |
+|---|---:|---|---|
+| `bank-auth-service` | 8085 | `db_auth` | JWT, Redis y Kafka |
+| `bank-debit-card-service` | 8086 | `db_debit_card` | Kafka y Redis |
+| `bank-yanki-service` | 8087 | `db_yanki` | Kafka y Redis |
+
+Diagrama editable: [`fase-3/arquitectura.drawio`](fase-3/arquitectura.drawio).
 
 ## Nota sobre la estructura
 
