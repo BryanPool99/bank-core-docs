@@ -12,14 +12,23 @@ $ErrorActionPreference = 'Stop'
 
 $docsRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $fase1Root = (Resolve-Path (Join-Path $docsRoot '..')).Path
-$services = @('customer-service', 'account-service', 'credit-service', 'transaction-service')
+$projectRoot = (Resolve-Path (Join-Path $fase1Root '..')).Path
+$services = @(
+    @{ Source = "$fase1Root\customer-service"; FileName = 'customer-service-openapi.yml' },
+    @{ Source = "$fase1Root\account-service"; FileName = 'account-service-openapi.yml' },
+    @{ Source = "$fase1Root\credit-service"; FileName = 'credit-service-openapi.yml' },
+    @{ Source = "$fase1Root\transaction-service"; FileName = 'transaction-service-openapi.yml' },
+    @{ Source = "$projectRoot\fase-3\bank-auth-service"; FileName = 'auth-service-openapi.yml' },
+    @{ Source = "$projectRoot\fase-3\bank-debit-card-service"; FileName = 'debit-card-service-openapi.yml' },
+    @{ Source = "$projectRoot\fase-3\bank-yanki-service"; FileName = 'yanki-service-openapi.yml' }
+)
 
 $differences = 0
 $copied = 0
 
 foreach ($service in $services) {
-    $fileName = "$service-openapi.yml"
-    $source = Join-Path $fase1Root "$service\src\main\resources\openapi\$fileName"
+    $fileName = $service.FileName
+    $source = Join-Path $service.Source "src\main\resources\openapi\$fileName"
     $target = Join-Path $docsRoot "openapi\$fileName"
 
     if (-not (Test-Path $source)) {

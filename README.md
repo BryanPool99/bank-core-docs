@@ -1,6 +1,6 @@
 # bank-core-docs
 
-Documentacion tecnica del sistema bancario: arquitectura, UML, secuencias, contratos OpenAPI y diagramas de la fase 2.
+Documentacion tecnica del sistema bancario: arquitectura, UML, secuencias, contratos OpenAPI y diagramas de las fases 1, 2 y 3.
 
 ## Indice
 
@@ -26,6 +26,18 @@ Los contratos sincronizados estan en [`openapi/`](openapi/). La fuente canonica 
 ```
 
 Ver [`openapi/README.md`](openapi/README.md) para el detalle de endpoints y esquemas.
+
+### Colecciones Postman
+
+Las colecciones y environments para probar cada fase estan en [`postman/`](postman/):
+
+| Fase | Coleccion | Environment | Requests |
+|---|---|---|---:|
+| Fase 1 | [`Bank-Fase1.postman_collection.json`](fase-1/postman/Bank-Fase1.postman_collection.json) | [`Bank-Fase1.postman_environment.json`](fase-1/postman/Bank-Fase1.postman_environment.json) | 95 |
+| Fase 2 | [`Bank-Fase2.postman_collection.json`](fase-2/postman/Bank-Fase2.postman_collection.json) | [`Bank-Fase2.postman_environment.json`](fase-2/postman/Bank-Fase2.postman_environment.json) | 88 |
+| Fase 3 | [`Bank-Fase3.postman_collection.json`](../../postman/Bank-Fase3.postman_collection.json) | [`Bank-Fase3.postman_environment.json`](../../postman/Bank-Fase3.postman_environment.json) | Flujos JWT, tarjeta y Yanki |
+
+Ver [`postman/README.md`](../../postman/README.md) para el detalle de cobertura, orden de ejecucion y variables JWT.
 
 ### Fase 2 (Draw.io + PNG)
 
@@ -78,11 +90,51 @@ Cada diagrama se entrega en formato editable (`.drawio`) y como imagen (`.png`),
 | Transferencias | Endpoint `POST /transactions/transfer` y secuencia de transferencia |
 | Reportes | Endpoint `GET /transactions/product/{productId}/report` y secuencia de reportes |
 
+## Fase 3 - arquitectura y trazabilidad
+
+La entrega de la Fase 3 mantiene los microservicios de negocio de las fases anteriores y agrega tres servicios independientes:
+
+| Microservicio | Puerto | Persistencia | Comunicacion |
+|---|---:|---|---|
+| `bank-auth-service` | 8085 | `db_auth` | JWT, Redis y Kafka |
+| `bank-debit-card-service` | 8086 | `db_debit_card` | Kafka y Redis |
+| `bank-yanki-service` | 8087 | `db_yanki` | Kafka y Redis |
+
+Diagrama editable: [`fase-3/arquitectura.drawio`](fase-3/arquitectura.drawio).
+
+### Secuencias de Fase 3
+
+| Flujo | Diagrama | Evidencia en codigo |
+|---|---|---|
+| Deuda vencida y bloqueo de productos | [`secuencia-sobredeuda.md`](fase-3/secuencias/secuencia-sobredeuda.md) | `OverdueDebtScheduler`, `OverdueDebtConsumer`, `OverdueDebtProjectionService` |
+| Pago de credito de terceros | [`secuencia-pago-credito-terceros.md`](fase-3/secuencias/secuencia-pago-credito-terceros.md) | `TransactionService.payCreditFromAccount`, `TransactionType.CREDIT_PAYMENT_DEBIT` |
+| Compra con tarjeta de debito | [`secuencia-compra-tarjeta-debito.md`](fase-3/secuencias/secuencia-compra-tarjeta-debito.md) | `DebitCardService.purchase`, `DebitPurchaseService`, `PurchaseResultConsumer` |
+| Yanki: carga y retiro | [`secuencia-yanki-carga-retiro.md`](fase-3/secuencias/secuencia-yanki-carga-retiro.md) | `WalletService.load/withdraw/applyFundsResult`, `WalletFundsService` |
+
+Indice completo y topicos Kafka: [`fase-3/secuencias/README.md`](fase-3/secuencias/README.md).
+
+### Trazabilidad de requerimientos de Fase 3
+
+| Requerimiento | Evidencia |
+|---|---|
+| Autenticacion y autorizacion con JWT | `bank-auth-service` (login, `/auth/me`, roles), `SecurityConfig` del gateway y de cada servicio nuevo |
+| Gateway para las APIs | `fase-2/bank-api-gateway` con rutas de auth, tarjeta, Yanki y JWT obligatorio salvo `/auth/**` y `/actuator/**` |
+| Catalogos acelerados con Redis | Catalogos de auth, tarjeta y Yanki con cache Redis |
+| Monedero Yanki | `bank-yanki-service`: registro, transferencias, asociacion tarjeta/cuenta, carga y retiro |
+| Tarjetas de debito, compras, movimientos y bloqueo por deuda | `bank-debit-card-service`: emision, compra asincrona, movimientos y bloqueo |
+| Bloqueo por deuda vencida | Evento `bank.credit.overdue-debt` y proyecciones locales en `account-service` y `debit-card-service` |
+| Pago de credito de terceros | `POST /transactions/credit-payment` con `sourceAccountId` y movimientos correlacionados |
+| Desarrollo orientado a eventos con Kafka | Topicos de deuda, compra, resultado, saldos y fondos Yanki |
+| Arquitectura hexagonal y pruebas unitarias | Puertos/adaptadores por servicio y suites `src/test/java` con JaCoCo |
+
 ## Nota sobre la estructura
 
 La fase 2 amplia los microservicios de negocio creados en la fase 1. Por eso:
 
-- El codigo de negocio actualizado (VIP/PYME, comisiones, transferencias, reportes) vive en `fase-1/`.
+- El codigo de negocio actualizado (VIP/PYME, comisiones, transferencias, reportes, deuda vencida y pago de terceros) vive en `fase-1/`.
 - Los microservicios nuevos de infraestructura (Eureka y Gateway) se entregan en `fase-2/`.
+- Los servicios nuevos de Fase 3 (`auth-service`, `debit-card-service`, `yanki-service`) se entregan en `fase-3/`.
 - Los diagramas de fase 2 se entregan en `.drawio` (editable) y `.png` (imagen).
+- Las secuencias de fase 3 se entregan en Mermaid (`.md`), editables y visibles en GitHub.
+- La coleccion Postman de fase 3 vive en el repositorio independiente `postman/`.
 - `_legacy/` contiene copias antiguas y respaldos; no forma parte del entregable.

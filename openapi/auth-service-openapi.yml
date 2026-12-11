@@ -1,0 +1,245 @@
+openapi: 3.0.3
+info:
+  title: Auth Service API
+  description: Authentication, JWT issuance and role-based user management for the bank.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8085/api/v1
+    description: Local Development Server
+tags:
+  - name: auth
+    description: Login and current-user operations
+  - name: users
+    description: User management operations (ADMIN only)
+  - name: catalog
+    description: Cached catalogs served from Redis
+paths:
+  /auth/login:
+    post:
+      tags:
+        - auth
+      summary: Authenticate a user and issue a JWT
+      operationId: login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Authenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+        '401':
+          description: Invalid credentials
+  /auth/me:
+    get:
+      tags:
+        - auth
+      summary: Return the authenticated user
+      operationId: getCurrentUser
+      responses:
+        '200':
+          description: Current authenticated user
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '401':
+          description: Missing or invalid JWT
+  /users:
+    post:
+      tags:
+        - users
+      summary: Create a user
+      operationId: createUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserRequest'
+      responses:
+        '201':
+          description: User created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '409':
+          description: Username already registered
+    get:
+      tags:
+        - users
+      summary: List users
+      operationId: getAllUsers
+      responses:
+        '200':
+          description: Registered users
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserResponse'
+  /users/{id}:
+    get:
+      tags:
+        - users
+      summary: Get a user by id
+      operationId: getUserById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: User found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '404':
+          description: User not found
+    patch:
+      tags:
+        - users
+      summary: Partially update a user
+      operationId: updateUser
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserUpdateRequest'
+      responses:
+        '200':
+          description: User updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '404':
+          description: User not found
+    delete:
+      tags:
+        - users
+      summary: Delete a user
+      operationId: deleteUser
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: User deleted
+        '404':
+          description: User not found
+  /catalogs/roles:
+    get:
+      tags:
+        - catalog
+      summary: List available roles (cached in Redis)
+      operationId: getRolesCatalog
+      responses:
+        '200':
+          description: Available roles
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+components:
+  schemas:
+    LoginRequest:
+      type: object
+      required:
+        - username
+        - password
+      properties:
+        username:
+          type: string
+          example: bryan
+        password:
+          type: string
+          format: password
+          example: secret123
+    TokenResponse:
+      type: object
+      properties:
+        accessToken:
+          type: string
+        tokenType:
+          type: string
+          example: Bearer
+        expiresIn:
+          type: integer
+          format: int64
+          example: 3600
+        username:
+          type: string
+        role:
+          type: string
+          example: ADMIN
+    UserRequest:
+      type: object
+      required:
+        - username
+        - password
+        - role
+      properties:
+        username:
+          type: string
+          example: bryan
+        password:
+          type: string
+          format: password
+          example: secret123
+        role:
+          type: string
+          description: "ADMIN, SELLER or CLIENT"
+          example: CLIENT
+    UserUpdateRequest:
+      type: object
+      properties:
+        role:
+          type: string
+          description: "ADMIN, SELLER or CLIENT"
+          example: SELLER
+        status:
+          type: string
+          description: "ACTIVE or INACTIVE"
+          example: ACTIVE
+        password:
+          type: string
+          format: password
+          example: newSecret123
+    UserResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 65f1a2b3c4d5e6f7a8b9c0d1
+        username:
+          type: string
+          example: bryan
+        role:
+          type: string
+          example: ADMIN
+        status:
+          type: string
+          example: ACTIVE
