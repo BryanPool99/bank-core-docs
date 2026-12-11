@@ -25,6 +25,12 @@ $services = @(
 
 $differences = 0
 $copied = 0
+$utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+
+function Get-NormalizedContent([string]$path) {
+    # Git puede entregar los archivos con CRLF en Windows; la comparacion ignora ese detalle.
+    return ([System.IO.File]::ReadAllText($path) -replace "`r`n", "`n")
+}
 
 foreach ($service in $services) {
     $fileName = $service.FileName
@@ -36,10 +42,10 @@ foreach ($service in $services) {
         continue
     }
 
-    $sourceHash = (Get-FileHash $source -Algorithm SHA256).Hash
-    $targetHash = if (Test-Path $target) { (Get-FileHash $target -Algorithm SHA256).Hash } else { '' }
+    $sourceContent = Get-NormalizedContent $source
+    $targetContent = if (Test-Path $target) { Get-NormalizedContent $target } else { $null }
 
-    if ($sourceHash -eq $targetHash) {
+    if ($sourceContent -ceq $targetContent) {
         Write-Host "[OK]      $fileName" -ForegroundColor Green
         continue
     }
@@ -49,7 +55,7 @@ foreach ($service in $services) {
         Write-Host "[DIFERENTE] $fileName (origen: $((Get-Item $source).Length) bytes)" -ForegroundColor Yellow
     }
     else {
-        Copy-Item $source $target -Force
+        [System.IO.File]::WriteAllText($target, $sourceContent, $utf8NoBom)
         $copied++
         Write-Host "[COPIADO] $fileName" -ForegroundColor Cyan
     }
