@@ -100,18 +100,35 @@ La entrega de la Fase 3 mantiene los microservicios de negocio de las fases ante
 | `bank-debit-card-service` | 8086 | `db_debit_card` | Kafka y Redis |
 | `bank-yanki-service` | 8087 | `db_yanki` | Kafka y Redis |
 
-Diagrama editable: [`fase-3/arquitectura.drawio`](fase-3/arquitectura.drawio).
-
-### Secuencias de Fase 3
-
-| Flujo | Diagrama | Evidencia en codigo |
+| Diagrama | Draw.io | PNG |
 |---|---|---|
-| Deuda vencida y bloqueo de productos | [`secuencia-sobredeuda.md`](fase-3/secuencias/secuencia-sobredeuda.md) | `OverdueDebtScheduler`, `OverdueDebtConsumer`, `OverdueDebtProjectionService` |
-| Pago de credito de terceros | [`secuencia-pago-credito-terceros.md`](fase-3/secuencias/secuencia-pago-credito-terceros.md) | `TransactionService.payCreditFromAccount`, `TransactionType.CREDIT_PAYMENT_DEBIT` |
-| Compra con tarjeta de debito | [`secuencia-compra-tarjeta-debito.md`](fase-3/secuencias/secuencia-compra-tarjeta-debito.md) | `DebitCardService.purchase`, `DebitPurchaseService`, `PurchaseResultConsumer` |
-| Yanki: carga y retiro | [`secuencia-yanki-carga-retiro.md`](fase-3/secuencias/secuencia-yanki-carga-retiro.md) | `WalletService.load/withdraw/applyFundsResult`, `WalletFundsService` |
+| Arquitectura Fase 3 | [drawio](fase-3/arquitectura/drawio/arquitectura-fase3.drawio) | [png](fase-3/arquitectura/png/arquitectura-fase3.png) |
 
-Indice completo y topicos Kafka: [`fase-3/secuencias/README.md`](fase-3/secuencias/README.md).
+### Secuencias de Fase 3 (Draw.io + PNG)
+
+Cada diagrama se entrega en formato editable (`.drawio`) y como imagen (`.png`), en las subcarpetas `drawio/` y `png/` de la categoria.
+
+| Flujo | Draw.io | PNG | Evidencia en codigo |
+|---|---|---|---|
+| Deuda vencida y bloqueo de productos | [drawio](fase-3/secuencias/drawio/secuencia-sobredeuda.drawio) | [png](fase-3/secuencias/png/secuencia-sobredeuda.png) | `OverdueDebtScheduler`, `OverdueDebtConsumer`, `OverdueDebtProjectionService` |
+| Pago de credito de terceros | [drawio](fase-3/secuencias/drawio/secuencia-pago-credito-terceros.drawio) | [png](fase-3/secuencias/png/secuencia-pago-credito-terceros.png) | `TransactionService.payCreditFromAccount`, `TransactionType.CREDIT_PAYMENT_DEBIT` |
+| Compra con tarjeta de debito | [drawio](fase-3/secuencias/drawio/secuencia-compra-tarjeta-debito.drawio) | [png](fase-3/secuencias/png/secuencia-compra-tarjeta-debito.png) | `DebitCardService.purchase`, `DebitPurchaseService`, `PurchaseResultConsumer` |
+| Yanki: carga y retiro | [drawio](fase-3/secuencias/drawio/secuencia-yanki-carga-retiro.drawio) | [png](fase-3/secuencias/png/secuencia-yanki-carga-retiro.png) | `WalletService.load/withdraw/applyFundsResult`, `WalletFundsService` |
+
+### Topicos Kafka de Fase 3
+
+| Topico | Productor | Consumidor | Uso |
+|---|---|---|---|
+| `bank.credit.overdue-debt` | `credit-service` | `account-service`, `debit-card-service` | Transiciones `DETECTED` / `CLEARED` de deuda vencida |
+| `bank.account.balance-updated` | `account-service` | `debit-card-service` | Proyeccion local del saldo de la cuenta |
+| `bank.debit-card.purchase` | `debit-card-service` | `account-service` | Solicitud de cargo por compra |
+| `bank.debit-card.purchase-result` | `account-service` | `debit-card-service` | Resultado del cargo (`APPROVED` / `REJECTED`) |
+| `bank.yanki.wallet-funds` | `yanki-service` | `account-service` | Solicitud `LOAD` / `WITHDRAW` contra la cuenta primaria |
+| `bank.yanki.wallet-funds-result` | `account-service` | `yanki-service` | Resultado del movimiento de fondos |
+| `bank.yanki.transfer` | `yanki-service` | - | Transferencia wallet a wallet (evento de dominio) |
+| `bank.auth.user-created` | `auth-service` | - | Usuario creado en el servicio de autenticacion |
+
+Los servicios nuevos (`auth-service`, `debit-card-service`, `yanki-service`) no se llaman por REST entre si: toda la integracion asincrona pasa por Kafka. Los servicios existentes conservan sus llamadas REST.
 
 ### Trazabilidad de requerimientos de Fase 3
 
@@ -134,7 +151,6 @@ La fase 2 amplia los microservicios de negocio creados en la fase 1. Por eso:
 - El codigo de negocio actualizado (VIP/PYME, comisiones, transferencias, reportes, deuda vencida y pago de terceros) vive en `fase-1/`.
 - Los microservicios nuevos de infraestructura (Eureka y Gateway) se entregan en `fase-2/`.
 - Los servicios nuevos de Fase 3 (`auth-service`, `debit-card-service`, `yanki-service`) se entregan en `fase-3/`.
-- Los diagramas de fase 2 se entregan en `.drawio` (editable) y `.png` (imagen).
-- Las secuencias de fase 3 se entregan en Mermaid (`.md`), editables y visibles en GitHub.
+- Los diagramas de fase 2 y fase 3 se entregan en `.drawio` (editable) y `.png` (imagen).
 - La coleccion Postman de fase 3 vive en el repositorio independiente `postman/`.
 - `_legacy/` contiene copias antiguas y respaldos; no forma parte del entregable.

@@ -1,0 +1,205 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Secuencia: compra con tarjeta de debito" id="seq-compra-debito">
+    <mxGraphModel dx="1400" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1872" pageHeight="958" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="p_c" value="Cliente" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#1e293b;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="168" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_ds" value="debit-card-service" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#1e293b;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="272" y="40" width="168" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_db" value="MongoDB&#xa;db_debit_card" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontColor=#1e293b;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="504" y="40" width="168" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_k1" value="Kafka&#xa;debit-card.purchase" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontColor=#1e293b;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="736" y="40" width="168" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_as" value="account-service" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#1e293b;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="968" y="40" width="168" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_db2" value="MongoDB&#xa;db_accounts" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontColor=#1e293b;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="40" width="168" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_k2" value="Kafka&#xa;purchase-result" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontColor=#1e293b;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1432" y="40" width="168" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_k3" value="Kafka&#xa;balance-updated" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontColor=#1e293b;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1664" y="40" width="168" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="l_c" style="endArrow=none;dashed=1;html=1;strokeColor=#94a3b8;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="124" y="92" as="sourcePoint"/>
+            <mxPoint x="124" y="928" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l_ds" style="endArrow=none;dashed=1;html=1;strokeColor=#94a3b8;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="356" y="92" as="sourcePoint"/>
+            <mxPoint x="356" y="928" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l_db" style="endArrow=none;dashed=1;html=1;strokeColor=#94a3b8;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="588" y="92" as="sourcePoint"/>
+            <mxPoint x="588" y="928" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l_k1" style="endArrow=none;dashed=1;html=1;strokeColor=#94a3b8;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="820" y="92" as="sourcePoint"/>
+            <mxPoint x="820" y="928" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l_as" style="endArrow=none;dashed=1;html=1;strokeColor=#94a3b8;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1052" y="92" as="sourcePoint"/>
+            <mxPoint x="1052" y="928" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l_db2" style="endArrow=none;dashed=1;html=1;strokeColor=#94a3b8;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1284" y="92" as="sourcePoint"/>
+            <mxPoint x="1284" y="928" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l_k2" style="endArrow=none;dashed=1;html=1;strokeColor=#94a3b8;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1516" y="92" as="sourcePoint"/>
+            <mxPoint x="1516" y="928" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l_k3" style="endArrow=none;dashed=1;html=1;strokeColor=#94a3b8;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1748" y="92" as="sourcePoint"/>
+            <mxPoint x="1748" y="928" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_16" value="POST /debit-cards/{id}/purchase&#xa;{amount, merchant}" style="endArrow=block;html=1;rounded=0;strokeColor=#1e293b;fontSize=11;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="124" y="120" as="sourcePoint"/>
+            <mxPoint x="356" y="120" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_17" value="find card + movimientos" style="endArrow=block;html=1;rounded=0;strokeColor=#1e293b;fontSize=11;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="356" y="166" as="sourcePoint"/>
+            <mxPoint x="588" y="166" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_18" style="endArrow=block;html=1;rounded=0;strokeColor=#334155;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="356" y="212" as="sourcePoint"/>
+            <Array as="points">
+              <mxPoint x="402" y="212"/>
+              <mxPoint x="402" y="232"/>
+            </Array>
+            <mxPoint x="356" y="232" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t_19" value="valida ACTIVE, sin deuda vencida&#xa;y saldo proyectado &gt;= monto" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="408" y="206" width="220" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="m_20" value="guarda CardMovement PENDING" style="endArrow=block;html=1;rounded=0;strokeColor=#1e293b;fontSize=11;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="356" y="258" as="sourcePoint"/>
+            <mxPoint x="588" y="258" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_21" value="publish CardPurchaseEvent&#xa;{movementId, cardId, accountId, customerId, amount, merchant}" style="endArrow=block;html=1;rounded=0;strokeColor=#1e293b;fontSize=11;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="356" y="304" as="sourcePoint"/>
+            <mxPoint x="820" y="304" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_22" value="200 OK + movimiento PENDING" style="endArrow=open;dashed=1;html=1;rounded=0;strokeColor=#64748b;fontSize=11;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="356" y="350" as="sourcePoint"/>
+            <mxPoint x="124" y="350" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_23" value="DebitPurchaseConsumer" style="endArrow=open;dashed=1;html=1;rounded=0;strokeColor=#64748b;fontSize=11;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="820" y="396" as="sourcePoint"/>
+            <mxPoint x="1052" y="396" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_24" style="endArrow=block;html=1;rounded=0;strokeColor=#334155;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1052" y="442" as="sourcePoint"/>
+            <Array as="points">
+              <mxPoint x="1098" y="442"/>
+              <mxPoint x="1098" y="462"/>
+            </Array>
+            <mxPoint x="1052" y="462" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t_25" value="busca movementId en processed_operations" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="1104" y="436" width="220" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="m_26" value="find account" style="endArrow=block;html=1;rounded=0;strokeColor=#1e293b;fontSize=11;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1052" y="488" as="sourcePoint"/>
+            <mxPoint x="1284" y="488" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_27" style="endArrow=block;html=1;rounded=0;strokeColor=#334155;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1052" y="534" as="sourcePoint"/>
+            <Array as="points">
+              <mxPoint x="1098" y="534"/>
+              <mxPoint x="1098" y="554"/>
+            </Array>
+            <mxPoint x="1052" y="554" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t_28" value="si saldo insuficiente o cuenta inexistente registra rechazo" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="1104" y="528" width="220" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="m_29" value="debita el monto" style="endArrow=block;html=1;rounded=0;strokeColor=#1e293b;fontSize=11;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1052" y="580" as="sourcePoint"/>
+            <mxPoint x="1284" y="580" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_30" value="publish balance-updated" style="endArrow=block;html=1;rounded=0;strokeColor=#1e293b;fontSize=11;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1052" y="626" as="sourcePoint"/>
+            <mxPoint x="1748" y="626" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_31" value="publish PurchaseResultEvent&#xa;{movementId, approved, balance, reason}" style="endArrow=block;html=1;rounded=0;strokeColor=#1e293b;fontSize=11;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1052" y="672" as="sourcePoint"/>
+            <mxPoint x="1516" y="672" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_32" value="PurchaseResultConsumer" style="endArrow=open;dashed=1;html=1;rounded=0;strokeColor=#64748b;fontSize=11;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1516" y="718" as="sourcePoint"/>
+            <mxPoint x="356" y="718" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_33" value="actualiza movimiento a APPROVED o REJECTED" style="endArrow=block;html=1;rounded=0;strokeColor=#1e293b;fontSize=11;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="356" y="764" as="sourcePoint"/>
+            <mxPoint x="588" y="764" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_34" value="BalanceUpdatedConsumer" style="endArrow=open;dashed=1;html=1;rounded=0;strokeColor=#64748b;fontSize=11;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1748" y="810" as="sourcePoint"/>
+            <mxPoint x="356" y="810" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_35" value="actualiza proyeccion de saldo de la cuenta" style="endArrow=block;html=1;rounded=0;strokeColor=#1e293b;fontSize=11;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="356" y="856" as="sourcePoint"/>
+            <mxPoint x="588" y="856" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
